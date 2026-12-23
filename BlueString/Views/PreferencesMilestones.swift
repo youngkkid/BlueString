@@ -22,6 +22,7 @@ struct MilestoneScreen:View{
 }
 struct BluePreferences:View{
     @EnvironmentObject private var store:BoardStore
+    @State private var policy:PrivacyPolicyChoice?
     var body:some View{
         NightPage{
             Night.code("YOUR WORKSPACE")
@@ -33,8 +34,16 @@ struct BluePreferences:View{
             }
             BeamPanel{Toggle("Haptic feedback",isOn:$store.haptics).accessibilityIdentifier("haptics");Text("Tactile feedback after successful changes.").font(.caption).foregroundStyle(Night.muted)}
             BeamPanel{Text("Your data stays yours").font(.title2.bold());Text("Topics, threads, notes and milestones are saved privately on this device. No account or internet required.").foregroundStyle(Night.muted)}
-            Text("BlueString · Version 1.0").font(.footnote).foregroundStyle(Night.muted)
+            BeamPanel {
+                Button { policy = .online } label: {
+                    HStack { Image(systemName:"hand.raised").foregroundStyle(Night.cyan); Text("Privacy Policy").font(.headline); Spacer(); Image(systemName:"chevron.right").foregroundStyle(Night.cyan) }.frame(minHeight:44).contentShape(Rectangle())
+                }.buttonStyle(.plain).accessibilityIdentifier("privacyPolicyLink")
+                Button { policy = .offline } label: { Text("Read offline").frame(minHeight:44,alignment:.leading).contentShape(Rectangle()) }.font(.subheadline).accessibilityIdentifier("privacyPolicyOffline")
+                Text("The optional online page opens when selected. The bundled policy is available offline.").font(.caption).foregroundStyle(Night.muted)
+            }
+            Text("Blue String · Version 1.0").font(.footnote).foregroundStyle(Night.muted)
         }.navigationBarTitleDisplayMode(.inline)
+        .sheet(item:$policy){PrivacyPolicyScreen(startOnline:$0 == .online)}
     }
 }
 #if DEBUG

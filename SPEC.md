@@ -1,6 +1,6 @@
 # BlueString — a private study constellation
 ## Product
-Bundle com.lapismandolin.bluestring; display BlueString; iOS 18+; English; offline. For learners mapping concepts and choosing a sensible study order, no AI-generated content, network, account, purchases, teaching claims or notifications. Create topics, connect prerequisites, inspect the map or accessible list, choose a target and see its actual prerequisite order, add study notes, mark topics mastered.
+Bundle com.lapismandolin.bluestring; display Blue String; iOS 18+; English; offline. For learners mapping concepts and choosing a sensible study order, no AI-generated content, app-data network access, account, purchases, teaching claims or notifications. Only the optional user-selected online privacy policy uses the web; bundled offline reading is available. Create topics, connect prerequisites, inspect the map or accessible list, choose a target and see its actual prerequisite order, add study notes, mark topics mastered.
 ## Screen map
 | Screen | Content/actions | Empty and error |
 |---|---|---|

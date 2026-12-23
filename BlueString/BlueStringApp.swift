@@ -14,7 +14,7 @@ import SwiftUI
                 .preferredColorScheme(.dark)
                 .tint(Night.cyan)
                 .task{if !reduce{try? await Task.sleep(for:.milliseconds(500))};withAnimation(reduce ? nil:.easeOut(duration:0.2)){splash=false}}
-                .alert("BlueString",isPresented:Binding(get:{store.error != nil},set:{if !$0{store.error=nil}})){Button("OK"){store.error=nil}}message:{Text(store.error ?? "")}
+                .alert("Blue String",isPresented:Binding(get:{store.error != nil},set:{if !$0{store.error=nil}})){Button("OK"){store.error=nil}}message:{Text(store.error ?? "")}
         }
     }
 }

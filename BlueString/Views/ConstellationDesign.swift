@@ -37,7 +37,7 @@ struct ConstellationMark:View{
 struct BlueSplash:View{
     @Environment(\.accessibilityReduceMotion) private var reduce
     @State private var active=false
-    var body:some View{VStack(spacing:18){ConstellationMark().frame(width:220).scaleEffect(active || reduce ? 1:0.85).opacity(active || reduce ? 1:0.45);Night.title("BlueString");Night.code("CONNECT WHAT YOU KNOW")}.frame(maxWidth:.infinity,maxHeight:.infinity).background(Night.background.ignoresSafeArea()).onAppear{withAnimation(reduce ? nil:.easeOut(duration:0.4)){active=true}}}
+    var body:some View{VStack(spacing:18){ConstellationMark().frame(width:220).scaleEffect(active || reduce ? 1:0.85).opacity(active || reduce ? 1:0.45);Night.title("Blue String");Night.code("CONNECT WHAT YOU KNOW")}.frame(maxWidth:.infinity,maxHeight:.infinity).background(Night.background.ignoresSafeArea()).onAppear{withAnimation(reduce ? nil:.easeOut(duration:0.4)){active=true}}}
 }
 struct BlueIntro:View{
     @EnvironmentObject private var store:BoardStore
