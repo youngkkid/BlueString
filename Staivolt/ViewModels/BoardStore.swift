@@ -15,8 +15,8 @@ import UIKit
         self.file=file
         #if DEBUG
         let args=ProcessInfo.processInfo.arguments
-        let d=supplied ?? (args.contains("--blue-ui") ? UserDefaults(suiteName:"BlueStringUITests")! : .standard)
-        if args.contains("--blue-ui") && args.contains("--blue-reset"){
+        let d=supplied ?? (args.contains("--staivolt-ui") ? UserDefaults(suiteName:"StaivoltUITests")! : .standard)
+        if args.contains("--staivolt-ui") && args.contains("--staivolt-reset"){
             try? FileManager.default.removeItem(at:file.url);d.removeObject(forKey:"intro");d.removeObject(forKey:"mode");d.removeObject(forKey:"haptics")
         }
         #else

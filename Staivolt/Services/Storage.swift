@@ -24,7 +24,7 @@ struct BoardFile{
     static func live()->BoardFile{
         let support=FileManager.default.urls(for:.applicationSupportDirectory,in:.userDomainMask)[0]
         #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("--blue-ui"){return BoardFile(url:support.appendingPathComponent("BlueStringUITests/graph.json"))}
+        if ProcessInfo.processInfo.arguments.contains("--staivolt-ui"){return BoardFile(url:support.appendingPathComponent("StaivoltUITests/graph.json"))}
         #endif
         return BoardFile(url:support.appendingPathComponent("BlueString/graph.json"))
     }

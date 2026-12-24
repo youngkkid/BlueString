@@ -1,5 +1,5 @@
 import XCTest
-final class BlueStringUITests:XCTestCase{
+final class StaivoltUITests:XCTestCase{
     override func setUpWithError()throws{continueAfterFailure=false}
     func button(_ app:XCUIApplication,_ id:String)->XCUIElement{let b=app.buttons[id];XCTAssertTrue(b.waitForExistence(timeout:8),id);return b}
     func openTopic(_ app:XCUIApplication,index:Int){
@@ -22,7 +22,7 @@ final class BlueStringUITests:XCTestCase{
         if optionButton.waitForExistence(timeout:4){optionButton.tap()}else{app.staticTexts[option].tap()}
     }
     func testTopicLinkRouteAndNotes(){
-        let app=XCUIApplication();app.launchArguments=["--blue-ui","--blue-reset"];app.launch()
+        let app=XCUIApplication();app.launchArguments=["--staivolt-ui","--staivolt-reset"];app.launch()
         button(app,"introNext").tap();button(app,"introBegin").tap()
         addTopic(app,title:"Alpha",subject:"Math",invalid:true)
         addTopic(app,title:"Beta",subject:"Math")
@@ -42,7 +42,7 @@ final class BlueStringUITests:XCTestCase{
         button(app,"saveNote").tap()
         XCTAssertTrue(app.staticTexts["Revision"].waitForExistence(timeout:5))
         let attachment=XCTAttachment(screenshot:app.screenshot());attachment.name="Study note and dossier";attachment.lifetime = .keepAlways;add(attachment)
-        app.terminate();app.launchArguments=["--blue-ui"];app.launch()
+        app.terminate();app.launchArguments=["--staivolt-ui"];app.launch()
         XCTAssertTrue(app.staticTexts["Your constellation"].waitForExistence(timeout:8))
         button(app,"openPlanner").tap()
         choose(app,picker:"routeTarget",option:"Beta · Math")

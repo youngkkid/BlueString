@@ -1,5 +1,5 @@
 import SwiftUI
-@main struct BlueStringApp:App{
+@main struct StaivoltApp:App{
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var store=BoardStore()
     @State private var splash=true
@@ -7,14 +7,14 @@ import SwiftUI
     var body:some Scene{
         WindowGroup{
             ZStack{
-                if store.introduced{ConstellationScreen()}else{BlueIntro()}
-                if splash{BlueSplash().transition(.opacity).zIndex(1)}
+                if store.introduced{ConstellationScreen()}else{StaivoltIntro()}
+                if splash{StaivoltSplash().transition(.opacity).zIndex(1)}
             }.environmentObject(store)
                 .environment(\.locale,Locale(identifier:"en_US"))
                 .preferredColorScheme(.dark)
-                .tint(Night.cyan)
+                .tint(Night.accent)
                 .task{if !reduce{try? await Task.sleep(for:.milliseconds(500))};withAnimation(reduce ? nil:.easeOut(duration:0.2)){splash=false}}
-                .alert("Blue String",isPresented:Binding(get:{store.error != nil},set:{if !$0{store.error=nil}})){Button("OK"){store.error=nil}}message:{Text(store.error ?? "")}
+                .alert("Staivolt",isPresented:Binding(get:{store.error != nil},set:{if !$0{store.error=nil}})){Button("OK"){store.error=nil}}message:{Text(store.error ?? "")}
         }
     }
 }

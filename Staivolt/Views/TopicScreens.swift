@@ -19,7 +19,7 @@ struct TopicDossier:View{
                 Night.title(topic.title)
                 Text(topic.subject).font(.title3).foregroundStyle(Night.muted)
                 BeamPanel{
-                    HStack{Label(topic.mastered ? "Mastered":store.board.isReady(id) ? "Ready to study":"Prerequisites pending",systemImage:topic.mastered ? "checkmark.seal.fill":"star.circle").font(.headline).foregroundStyle(Night.cyan).accessibilityIdentifier("topicStatus");Spacer(minLength:0)}
+                    HStack{Label(topic.mastered ? "Mastered":store.board.isReady(id) ? "Ready to study":"Prerequisites pending",systemImage:topic.mastered ? "checkmark.seal.fill":"star.circle").font(.headline).foregroundStyle(Night.accent).accessibilityIdentifier("topicStatus");Spacer(minLength:0)}
                     Text("Mastery is your own assessment. You can revise it at any time.").font(.caption).foregroundStyle(Night.muted)
                     Button(topic.mastered ? "Mark unmastered":"Mark mastered"){
                         var changed=topic;changed.mastered.toggle()
@@ -28,10 +28,10 @@ struct TopicDossier:View{
                 }
                 BeamPanel{
                     HStack{Text("Threads").font(.title2.bold());Spacer();Button{addThread=true}label:{Label("Add",systemImage:"plus.circle").frame(minHeight:44)}.disabled(store.protected).accessibilityIdentifier("addLink")}
-                    Text("PREREQUISITES").font(.caption.monospaced().bold()).foregroundStyle(Night.violet)
+                    Text("PREREQUISITES").font(.caption.monospaced().bold()).foregroundStyle(Night.blueText)
                     relations(topic:topic,incoming:true)
-                    Divider().overlay(Night.violet.opacity(0.2))
-                    Text("DEPENDING ON THIS").font(.caption.monospaced().bold()).foregroundStyle(Night.violet)
+                    Divider().overlay(Night.blueText.opacity(0.2))
+                    Text("DEPENDING ON THIS").font(.caption.monospaced().bold()).foregroundStyle(Night.blueText)
                     relations(topic:topic,incoming:false)
                 }
                 BeamPanel{
@@ -43,7 +43,7 @@ struct TopicDossier:View{
                         VStack(alignment:.leading,spacing:9){
                             Text(note.title).font(.headline)
                             Text(note.body).foregroundStyle(Night.muted).fixedSize(horizontal:false,vertical:true)
-                            Text(note.edited,format:.dateTime.month(.abbreviated).day().year().hour().minute()).font(.caption2).foregroundStyle(Night.violet)
+                            Text(note.edited,format:.dateTime.month(.abbreviated).day().year().hour().minute()).font(.caption2).foregroundStyle(Night.blueText)
                             HStack{
                                 Button("Edit note"){noteRoute=NoteRoute(note:note)}.frame(minHeight:44).accessibilityIdentifier("editNote-\(note.id.uuidString)")
                                 Spacer()
@@ -126,7 +126,7 @@ struct LinkComposer:View{
                 Text("Choose the concept that should come first, then the topic it supports.").foregroundStyle(Night.muted)
                 BeamPanel{
                     Picker("Prerequisite",selection:$from){Text("Choose topic").tag(UUID?.none);ForEach(store.board.sorted){Text("\($0.title) · \($0.subject)").tag(Optional($0.id))}}.accessibilityIdentifier("linkFrom")
-                    HStack{Spacer();Image(systemName:"arrow.down").font(.title2).foregroundStyle(Night.cyan);Spacer()}
+                    HStack{Spacer();Image(systemName:"arrow.down").font(.title2).foregroundStyle(Night.accent);Spacer()}
                     Picker("Dependent",selection:$to){Text("Choose topic").tag(UUID?.none);ForEach(store.board.sorted){Text("\($0.title) · \($0.subject)").tag(Optional($0.id))}}.accessibilityIdentifier("linkTo")
                     if attempted,let issue{Text(issue.localizedDescription).foregroundStyle(Night.error).accessibilityIdentifier("linkError")}
                 }

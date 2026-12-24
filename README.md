@@ -1,5 +1,5 @@
-# Blue String
-A private study constellation for iPhone, written in native SwiftUI and MVVM. Minimum iOS 18.0. Open BlueString.xcodeproj, choose BlueString scheme and a compatible simulator, and Run (Cmd-R). On physical iPhone configure your signing team; no distribution or upload has been made. Bundle ID: com.lapismandolin.bluestring.
+# Staivolt
+A private study constellation for iPhone, written in native SwiftUI and MVVM. Minimum iOS 18.0. Open Staivolt.xcodeproj, choose Staivolt scheme and a compatible simulator, and Run (Cmd-R). On physical iPhone configure your signing team; no distribution or upload has been made. Bundle ID: com.lapismandolin.bluestring.
 
 Create topics with titles and subjects; use Map for a directed constellation with tappable stars and List for detailed counts and accessible navigation. In a topic dossier add prerequisite → dependent threads. Duplicates, self-links and cycles are rejected. The Study Route planner lists actual prerequisites once in dependency order, followed by your target. Ready topics have all immediate prerequisites mastered; clusters are undirected connected components, including isolated stars. Mastery is your own assessment, not an external learning score. Add/edit/delete study notes, update mastery and earn genuine milestones. Deletion confirmation explains related records removed.
 
@@ -7,4 +7,4 @@ Data is stored in atomic local JSON in Application Support; invalid/corrupt data
 
 See SPEC.md for rules, QA.md for actual test results and limitations, and ICON_PROMPT.md for the icon design brief.
 
-Privacy Policy: [public policy](https://youngkkid.github.io/ios-app-privacy-policies/blue-string/). Open **Privacy Policy** in Settings/Field kit to view it in an in-app WKWebView, or **Read offline** for the exact bundled HTML without an internet request. The online viewer falls back to the bundled copy if the page cannot load. Only explicitly selected policy links make network requests, and documented external links open in the default browser. Saved app records are not sent to the website.
+Privacy Policy: [public policy](https://staivolt-privacy.felinecord7.chatgpt.site/). Open **Privacy Policy** in Settings/Field kit to view it in an in-app WKWebView, or **Read offline** for the exact bundled HTML without an internet request. The online viewer falls back to the bundled copy if the page cannot load. Only explicitly selected policy links make network requests, and documented external links open in the default browser. Saved app records are not sent to the website.

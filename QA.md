@@ -1,4 +1,6 @@
-# BlueString QA — final
+# Staivolt developer QA
+
+## Verification before the Staivolt rebrand
 ## Build and metadata
 - Xcode 27.3 / SDK 27.3. Exact final source Debug build as part of tests, simulator Release and unsigned generic iPhone Release: PASS.
 - Built iPhone Info.plist verified bundle ID com.lapismandolin.bluestring, display BlueString, minimum OS 18.0, encryption declaration false. No network, third-party SDK, account or permissions. Privacy manifest bundled (UserDefaults reason CA92.1, no tracking, no data collection). Release contains no Debug sample/reset strings.

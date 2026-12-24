@@ -1,5 +1,5 @@
 import XCTest
-@testable import BlueString
+@testable import Staivolt
 final class StudyGraphTests:XCTestCase{
     func testDiamondRouteAndReadiness(){
         let a=Topic(title:"A",subject:"Math",mastered:true),b=Topic(title:"B",subject:"Math"),c=Topic(title:"C",subject:"Math"),d=Topic(title:"D",subject:"Math")
@@ -77,6 +77,6 @@ extension StudyGraphTests {
         XCTAssertFalse(PrivacyPolicyDocument.permitsExplicitExternalLink(URL(string:"https://example.com/")!))
         let file=try XCTUnwrap(PrivacyPolicyDocument.bundled)
         let html=try String(contentsOf:file,encoding:.utf8)
-        XCTAssertTrue(html.contains("Blue String — Privacy Policy"))
+        XCTAssertTrue(html.contains("Staivolt — Privacy Policy"))
     }
 }

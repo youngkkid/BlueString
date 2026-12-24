@@ -9,7 +9,7 @@ struct ConstellationScreen:View{
     var body:some View{
         NavigationStack{
             NightPage{
-                HStack{Night.code("BLUESTRING / BOARD");Spacer(minLength:4);NavigationLink{MilestoneScreen()}label:{Image(systemName:"rosette").font(.title2).frame(width:44,height:44)}.accessibilityLabel("Achievements");NavigationLink{BluePreferences()}label:{Image(systemName:"gearshape").font(.title2).frame(width:44,height:44)}.accessibilityLabel("Settings")}
+                HStack{Night.code("STAIVOLT / BOARD");Spacer(minLength:4);NavigationLink{MilestoneScreen()}label:{Image(systemName:"rosette").font(.title2).frame(width:44,height:44)}.accessibilityLabel("Achievements");NavigationLink{StaivoltPreferences()}label:{Image(systemName:"gearshape").font(.title2).frame(width:44,height:44)}.accessibilityLabel("Settings")}
                 Night.title("Your constellation")
                 Text("A map of concepts and the paths between them.").foregroundStyle(Night.muted)
                 if store.protected{EmptySignal(title:"Saved board protected",detail:"The existing file could not be read. Reopen to retry. New changes are disabled.",icon:"lock")}
@@ -25,7 +25,7 @@ struct ConstellationScreen:View{
                     ForEach(store.board.sorted){topic in NavigationLink{TopicDossier(id:topic.id)}label:{TopicRow(topic:topic,board:store.board)}.buttonStyle(.plain).accessibilityIdentifier("topic-\(topic.id.uuidString)")}
                 }
                 if !store.recentAwards.isEmpty{
-                    BeamPanel{Label("New milestone",systemImage:"sparkles").font(.headline).foregroundStyle(Night.cyan);Text(store.recentAwards.joined(separator:", "));Button("Dismiss"){store.recentAwards=[]}.frame(minHeight:44)}
+                    BeamPanel{Label("New milestone",systemImage:"sparkles").font(.headline).foregroundStyle(Night.accent);Text(store.recentAwards.joined(separator:", "));Button("Dismiss"){store.recentAwards=[]}.frame(minHeight:44)}
                 }
             }.toolbar(.hidden,for:.navigationBar).sheet(isPresented:$creating){TopicEditor(original:nil)}
         }
@@ -37,7 +37,7 @@ struct ConstellationScreen:View{
                 HStack(alignment:.top,spacing:12){metrics}
                 VStack(alignment:.leading,spacing:10){metrics}
             }
-            ProgressView(value:store.board.mastery).tint(Night.cyan)
+            ProgressView(value:store.board.mastery).tint(Night.blueText)
             Text("\(store.board.mastered) of \(store.board.topics.count) topics mastered").font(.caption).foregroundStyle(Night.muted).accessibilityIdentifier("boardProgress")
         }
     }
@@ -54,9 +54,9 @@ struct TopicRow:View{
     var body:some View{
         BeamPanel{
             HStack(alignment:.top){
-                Image(systemName:topic.mastered ? "checkmark.seal.fill":"star.circle").font(.title2).foregroundStyle(Night.cyan).accessibilityHidden(true)
+                Image(systemName:topic.mastered ? "checkmark.seal.fill":"star.circle").font(.title2).foregroundStyle(Night.accent).accessibilityHidden(true)
                 VStack(alignment:.leading,spacing:4){Text(topic.title).font(.headline).foregroundStyle(Night.text);Text(topic.subject).font(.subheadline).foregroundStyle(Night.muted)}
-                Spacer(minLength:0);Image(systemName:"chevron.right").foregroundStyle(Night.violet).accessibilityHidden(true)
+                Spacer(minLength:0);Image(systemName:"chevron.right").foregroundStyle(Night.blueText).accessibilityHidden(true)
             }
             Text("\(board.incoming(topic.id).count) prerequisites · \(board.outgoing(topic.id).count) dependents · \(topic.mastered ? "Mastered":board.isReady(topic.id) ? "Ready":"Waiting")").font(.caption).foregroundStyle(Night.muted)
         }.accessibilityElement(children:.combine)
@@ -87,16 +87,16 @@ struct StringMap:View{
                             let tx=min((tileW/2+3)/max(abs(ux),0.0001),39/max(abs(uy),0.0001))
                             let start=CGPoint(x:a.x+ux*tx,y:a.y+uy*tx),end=CGPoint(x:b.x-ux*tx,y:b.y-uy*tx)
                             var path=Path();path.move(to:start);path.addLine(to:end)
-                            context.stroke(path,with:.color(Night.cyan.opacity(0.8)),style:StrokeStyle(lineWidth:2,lineCap:.round))
+                            context.stroke(path,with:.color(Night.blueText.opacity(0.8)),style:StrokeStyle(lineWidth:2,lineCap:.round))
                             var arrow=Path();arrow.move(to:end);arrow.addLine(to:CGPoint(x:end.x-ux*8-uy*4,y:end.y-uy*8+ux*4));arrow.move(to:end);arrow.addLine(to:CGPoint(x:end.x-ux*8+uy*4,y:end.y-uy*8-ux*4))
-                            context.stroke(arrow,with:.color(Night.cyan),lineWidth:2)
+                            context.stroke(arrow,with:.color(Night.blueText),lineWidth:2)
                         }
                     }.accessibilityHidden(true)
                     ForEach(Array(topics.enumerated()),id:\.element.id){i,topic in
                         NavigationLink{TopicDossier(id:topic.id)}label:{
                             VStack(spacing:4){Image(systemName:topic.mastered ? "checkmark.circle.fill":"star.circle").font(.headline);Text(topic.title).font(.caption.bold()).lineLimit(2).multilineTextAlignment(.center);Text(topic.mastered ? "Mastered":board.isReady(topic.id) ? "Ready":"Waiting").font(.caption2).lineLimit(1)}
-                                .foregroundStyle(topic.mastered ? Night.cyan:Night.text).padding(6).frame(width:tileW,height:76)
-                                .background(Night.panel,in:RoundedRectangle(cornerRadius:13)).overlay{RoundedRectangle(cornerRadius:13).stroke(topic.mastered ? Night.cyan:Night.violet.opacity(0.65),lineWidth:1)}
+                                .foregroundStyle(topic.mastered ? Night.accent:Night.text).padding(6).frame(width:tileW,height:76)
+                                .background(Night.panel,in:RoundedRectangle(cornerRadius:13)).overlay{RoundedRectangle(cornerRadius:13).stroke(topic.mastered ? Night.accent:Night.blueText.opacity(0.65),lineWidth:1)}
                         }.buttonStyle(.plain).position(spot(i,width)).accessibilityLabel("\(topic.title), \(topic.subject), \(topic.mastered ? "mastered":board.isReady(topic.id) ? "ready":"waiting"), \(board.incoming(topic.id).count) prerequisites").accessibilityIdentifier("topic-\(topic.id.uuidString)")
                     }
                 }
@@ -122,10 +122,10 @@ struct RoutePlanner:View{
                         let route=store.board.route(to:selected)
                         let mastered=route.filter(\.mastered).count
                         Text("\(mastered) / \(route.count) mastered on route").font(.headline).accessibilityIdentifier("routeProgress")
-                        ProgressView(value:Double(mastered),total:Double(max(1,route.count))).tint(Night.cyan)
+                        ProgressView(value:Double(mastered),total:Double(max(1,route.count))).tint(Night.blueText)
                         ForEach(Array(route.enumerated()),id:\.element.id){i,t in
                             NavigationLink{TopicDossier(id:t.id)}label:{
-                                HStack(alignment:.top,spacing:12){Text(String(format:"%02d",i+1)).font(.caption.monospaced().bold()).foregroundStyle(Night.cyan);VStack(alignment:.leading){Text(t.title).font(.headline);Text(t.mastered ? "Mastered":store.board.isReady(t.id) ? "Ready to study":"Prerequisites pending").font(.caption).foregroundStyle(Night.muted)};Spacer(minLength:0);Image(systemName:t.mastered ? "checkmark.circle.fill":"circle").foregroundStyle(Night.cyan)}
+                                HStack(alignment:.top,spacing:12){Text(String(format:"%02d",i+1)).font(.caption.monospaced().bold()).foregroundStyle(Night.accent);VStack(alignment:.leading){Text(t.title).font(.headline);Text(t.mastered ? "Mastered":store.board.isReady(t.id) ? "Ready to study":"Prerequisites pending").font(.caption).foregroundStyle(Night.muted)};Spacer(minLength:0);Image(systemName:t.mastered ? "checkmark.circle.fill":"circle").foregroundStyle(Night.accent)}
                                 .padding(.vertical,8).frame(minHeight:44)
                             }.accessibilityIdentifier("routeStep-\(i)")
                         }

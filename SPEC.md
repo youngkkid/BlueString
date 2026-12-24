@@ -1,6 +1,6 @@
-# BlueString — a private study constellation
+# Staivolt — a private study constellation
 ## Product
-Bundle com.lapismandolin.bluestring; display Blue String; iOS 18+; English; offline. For learners mapping concepts and choosing a sensible study order, no AI-generated content, app-data network access, account, purchases, teaching claims or notifications. Only the optional user-selected online privacy policy uses the web; bundled offline reading is available. Create topics, connect prerequisites, inspect the map or accessible list, choose a target and see its actual prerequisite order, add study notes, mark topics mastered.
+Bundle com.lapismandolin.bluestring; display Staivolt; iOS 18+; English; offline. For learners mapping concepts and choosing a sensible study order, no AI-generated content, app-data network access, account, purchases, teaching claims or notifications. Only the optional user-selected online privacy policy uses the web; bundled offline reading is available. Create topics, connect prerequisites, inspect the map or accessible list, choose a target and see its actual prerequisite order, add study notes, mark topics mastered.
 ## Screen map
 | Screen | Content/actions | Empty and error |
 |---|---|---|
@@ -21,7 +21,7 @@ Topic UUID,title trimmed 1–70 chars, subject trimmed 1–40, mastered boolean 
 ## Achievements
 First Star (1 topic), First Thread (1 link), Focus Note (1 note), Made Progress (1 mastered topic), Three Stars (3 mastered topics). Genuine current counts unlock permanently, earned stays when deleting/editing. Progress clamped to threshold.
 ## Style
-Midnight indigo #111B36, panels #202A4B, cyan #6CE9F4, periwinkle #A7B7FC, near-white #F4F7FF, coral error #FF9B9E. Graphic constellation stars/strings and a monospaced small navigation vocabulary; sans rounded large titles, graph field and node tiles with real dependency arrows. Detail is subject/connection dossier with targeted actions. Route planner vertical chronological study stops. Onboarding illustrates connections; splash constellation animates opacity/scale with Reduce Motion fallback. Topic mastery animates real state with Reduce Motion fallback; successful changes optional haptic. Dynamic Type list alternative and scroll, labeled buttons. App icon original opaque 1024 AI-designed local geometric constellation with luminous threads.
+Midnight blue #192B38, slate panels #213D4E, vivid green #2DEB16 for primary actions, light blue #75BEFF for progress and graph annotations, near-white #F2F7FB, secondary text #BED2DE, and coral error #FFAAA7. Graphic constellation stars/strings and a monospaced small navigation vocabulary; sans rounded large titles, graph field and node tiles with real dependency arrows. Detail is subject/connection dossier with targeted actions. Route planner vertical chronological study stops. Onboarding illustrates connections; the splash monogram animates opacity and scale with a Reduce Motion fallback. Topic mastery animates real state with Reduce Motion fallback; successful changes optional haptic. Dynamic Type list alternative and scroll, labeled buttons. The opaque 1024 × 1024 icon shows a continuous S with circular graph nodes and a green-to-blue transition ending in #2788F2.
 ## Acceptance cases
 - AC01 fresh Release onboarding → empty board, debug example not visible.
 - AC02 invalid title/subject → error/no save, valid topic → board visible, edit & relaunch preserves.
